@@ -6,7 +6,6 @@ import api from './api/client';
 const dateText = (value) => value ? new Date(value).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : 'Date to be announced';
 const money = (value) => value === 0 || value ? `₹${Number(value).toLocaleString('en-IN')}` : 'Free';
 const pickArray = (data, key) => Array.isArray(data) ? data : (data?.[key] || data?.data || []);
-
 function App() {
   const [user, setUser] = useState(() => { try { return JSON.parse(localStorage.getItem('user') || 'null'); } catch { return null; } });
   const [menuOpen, setMenuOpen] = useState(false);
